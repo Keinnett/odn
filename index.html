@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asystent ODN – instalacja (v177)</title>
+<title>Asystent PLANU – instalacja (v178)</title>
 <style>
   :root { --g: #166534; --g2: #22c55e; --t: #0f172a; --s: #475569; --b: #e2e8f0; }
   * { box-sizing: border-box; }
@@ -37,11 +37,11 @@
 <body><main>
   <header>
     <svg width="44" height="44" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#14532d" stroke="#4ade80" stroke-width="1.4"/><path d="M12 19.5V9.5" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13c-4.2 0-5.8-2.6-5.8-5.3 3.2 0 5.8 1.6 5.8 5.3z" fill="#4ade80"/><path d="M12 11c3.6 0 5-2.3 5-4.6-2.8 0-5 1.4-5 4.6z" fill="#86efac"/></svg>
-    <div><h1>Asystent ODN</h1><p class="sub" style="margin:0;">Kreator szkiców odnowieniowych w SILP – wersja v177</p></div>
+    <div><h1>Asystent PLANU</h1><p class="sub" style="margin:0;">Kreator szkiców odnowieniowych w SILP – wersja v178</p></div>
   </header>
 
   <section>
-    <h2>Czym jest Asystent ODN</h2>
+    <h2>Czym jest Asystent PLANU</h2>
     <p style="margin-top:0;">Asystent prowadzi leśniczego przez szkic odnowieniowy w Szkicowniku SILP: odczytuje opis taksacyjny i PNSW, proponuje skład, pomaga rysować (podział powierzchni, kształty, biocenotyki, dół na sadzonki), pilnuje bilansu i wypełnia główkę szkicu.</p>
     <h2>Zasady</h2>
     <ul class="zasady">
@@ -67,7 +67,7 @@
     <h2>2. Instalacja – 2 kroki</h2>
     <div class="kroki">
       <div class="krok"><b class="nr">1</b><b>Przeciągnij kafelek na pasek zakładek</b><br><span class="info">Pasek zakładek: Ctrl+Shift+B. Starą zakładkę asystenta usuń.</span>
-        <p style="margin:12px 0 0;"><a class="kafel" id="zakladka" href="#" title="Przeciągnij na pasek zakładek">🌱 Asystent ODN</a></p>
+        <p style="margin:12px 0 0;"><a class="kafel" id="zakladka" href="#" title="Przeciągnij na pasek zakładek">🌱 Asystent PLANU</a></p>
         <div class="podsum" id="podsum"></div></div>
       <div class="krok"><b class="nr">2</b><b>Kliknij zakładkę w SILP</b><br><span class="info">Otwórz Szkicownik (albo SILPweb) i kliknij zakładkę. Za pierwszym razem zezwól na wyskakujące okienko „nie zamykaj” – pilnuje asystenta po odświeżeniu strony.</span>
         <p class="info" style="margin-top:12px;">Coś nie działa? <a href="#" id="test">ODN test</a> – przeciągnij i kliknij w SILP, pokaże, co strona może pobrać.</p></div>
@@ -106,14 +106,14 @@
     <p class="info">Pełny edytor paczki (kody z tagami, eksport/import pliku) działa też jako osobna zakładka w SILP: <a href="#" id="panel-sp" title="Przeciągnij na pasek zakładek">🛠 ODN · panel specjalisty</a> – przeciągnij na pasek zakładek. Asystent leśniczego zawsze liczy według paczki swojego nadleśnictwa.</p>
     <p><button type="button" id="pk-pobierz">⬇ Pobierz plik paczki</button> <span class="info" id="pk-stan"></span></p>
   </section>
-  <footer>Asystent ODN v177 · praca inżynierska · kod na GitHubie (Keinnett/odn)</footer>
+  <footer>Asystent PLANU v178 · praca inżynierska · kod na GitHubie (Keinnett/odn)</footer>
 </main>
 <script>
   // ===== do podmiany przez autora =====
   var WEBHOOK_URL = 'WEBHOOK_URL';            // adres webhooka (np. Formspree / Make / własny); dopóki to placeholder – formularz otwiera e-mail
   var MAILTO = 'ADRES_EMAIL_AUTORA';          // adres awaryjny dla mailto:
   // =====================================
-  var ZAKLADKA = "javascript:void(function(){var c=null;try{c=window.open('','silpKreatorSter_'+location.host.replace(/[^a-z0-9]/gi,'_'),'width=260,height=90,left='+(screen.availWidth-270)+',top='+(screen.availHeight-100));window.focus()}catch(e){}window.__silpCtl=c;var L=localStorage,R='Keinnett/odn',T='';try{R=L.getItem('silp_kreator_repo')||R;T=L.getItem('silp_kreator_ght')||''}catch(e){}var K='silp_kreator_gh';function run(t){(0,eval)(t)}function kopia(m){var t=null;try{t=L.getItem(K)}catch(e){}if(t)run(t);else alert('Asystent ODN: '+m)}function ok(t){if(t.indexOf('__silpLd')<0)throw 0;try{L.setItem(K,t)}catch(e){}run(t)}var Z=T?[['https://api.github.com/repos/'+R+'/contents/asystent.js?ref=main',{cache:'no-store',headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github.raw'}}]]:[['https://raw.githubusercontent.com/'+R+'/main/asystent.js?v='+Math.floor(Date.now()/6e5),{cache:'no-store'}],['https://cdn.jsdelivr.net/gh/'+R+'@main/asystent.js',{}]];function proba(i){if(i>=Z.length)return kopia('nie moge pobrac kodu z GitHuba'+(T?' (sprawdz token - mogl wygasnac; usun go: localStorage silp_kreator_ght)':'')+' i nie ma kopii w przegladarce.');fetch(Z[i][0],Z[i][1]).then(function(r){if(r.status==401||r.status==404){}if(!r.ok)throw 0;return r.text()}).then(ok).catch(function(){proba(i+1)})}proba(0)}())", TEST = "javascript:void(function(){var w=[],q=[['GitHub raw','https://raw.githubusercontent.com/github/gitignore/main/README.md'],['jsDelivr','https://cdn.jsdelivr.net/gh/github/gitignore@main/README.md'],['Słowniki (odn)','https://raw.githubusercontent.com/Keinnett/odn/main/slowniki.json']];function f(i){if(i>=q.length)return g();fetch(q[i][1],{cache:'no-store'}).then(function(r){w.push(q[i][0]+' fetch: '+r.status)}).catch(function(e){w.push(q[i][0]+' fetch: BLOKADA ('+e.message+')')}).then(function(){f(i+1)})}function g(){var s=document.createElement('script'),t=setTimeout(function(){w.push('jsDelivr <script>: brak odpowiedzi');h()},8000);s.onload=function(){clearTimeout(t);w.push('jsDelivr <script>: OK');h()};s.onerror=function(){clearTimeout(t);w.push('jsDelivr <script>: BLOKADA');h()};s.src='https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js';document.head.appendChild(s)}function h(){try{localStorage.setItem('odn_test','1');w.push('pamiec przegladarki: OK ('+location.host+')')}catch(e){w.push('pamiec przegladarki: BLOKADA')}w.push('ramka: '+(window!==window.top?'tak':'nie')+', DecompressionStream: '+!!window.DecompressionStream+', crypto: '+!!(window.crypto&&crypto.subtle));var m=document.querySelector('meta[http-equiv=Content-Security-Policy]');w.push('CSP meta: '+(m?m.content.slice(0,120):'brak'));var x='Asystent ODN - test polaczen ('+new Date().toLocaleString()+'):\\n'+w.join('\\n');try{navigator.clipboard.writeText(x).catch(function(){})}catch(e){}alert(x+'\\n\\n(skopiowano do schowka - wklej mi to)')}f(0)}())";
+  var ZAKLADKA = "javascript:void(function(){var c=null;try{c=window.open('','silpKreatorSter_'+location.host.replace(/[^a-z0-9]/gi,'_'),'width=260,height=90,left='+(screen.availWidth-270)+',top='+(screen.availHeight-100));window.focus()}catch(e){}window.__silpCtl=c;var L=localStorage,R='Keinnett/odn',T='';try{R=L.getItem('silp_kreator_repo')||R;T=L.getItem('silp_kreator_ght')||''}catch(e){}var K='silp_kreator_gh';function run(t){(0,eval)(t)}function kopia(m){var t=null;try{t=L.getItem(K)}catch(e){}if(t)run(t);else alert('Asystent PLANU: '+m)}function ok(t){if(t.indexOf('__silpLd')<0)throw 0;try{L.setItem(K,t)}catch(e){}run(t)}var Z=T?[['https://api.github.com/repos/'+R+'/contents/asystent.js?ref=main',{cache:'no-store',headers:{Authorization:'Bearer '+T,Accept:'application/vnd.github.raw'}}]]:[['https://raw.githubusercontent.com/'+R+'/main/asystent.js?v='+Math.floor(Date.now()/6e5),{cache:'no-store'}],['https://cdn.jsdelivr.net/gh/'+R+'@main/asystent.js',{}]];function proba(i){if(i>=Z.length)return kopia('nie moge pobrac kodu z GitHuba'+(T?' (sprawdz token - mogl wygasnac; usun go: localStorage silp_kreator_ght)':'')+' i nie ma kopii w przegladarce.');fetch(Z[i][0],Z[i][1]).then(function(r){if(r.status==401||r.status==404){}if(!r.ok)throw 0;return r.text()}).then(ok).catch(function(){proba(i+1)})}proba(0)}())", TEST = "javascript:void(function(){var w=[],q=[['GitHub raw','https://raw.githubusercontent.com/github/gitignore/main/README.md'],['jsDelivr','https://cdn.jsdelivr.net/gh/github/gitignore@main/README.md'],['Słowniki (odn)','https://raw.githubusercontent.com/Keinnett/odn/main/slowniki.json']];function f(i){if(i>=q.length)return g();fetch(q[i][1],{cache:'no-store'}).then(function(r){w.push(q[i][0]+' fetch: '+r.status)}).catch(function(e){w.push(q[i][0]+' fetch: BLOKADA ('+e.message+')')}).then(function(){f(i+1)})}function g(){var s=document.createElement('script'),t=setTimeout(function(){w.push('jsDelivr <script>: brak odpowiedzi');h()},8000);s.onload=function(){clearTimeout(t);w.push('jsDelivr <script>: OK');h()};s.onerror=function(){clearTimeout(t);w.push('jsDelivr <script>: BLOKADA');h()};s.src='https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js';document.head.appendChild(s)}function h(){try{localStorage.setItem('odn_test','1');w.push('pamiec przegladarki: OK ('+location.host+')')}catch(e){w.push('pamiec przegladarki: BLOKADA')}w.push('ramka: '+(window!==window.top?'tak':'nie')+', DecompressionStream: '+!!window.DecompressionStream+', crypto: '+!!(window.crypto&&crypto.subtle));var m=document.querySelector('meta[http-equiv=Content-Security-Policy]');w.push('CSP meta: '+(m?m.content.slice(0,120):'brak'));var x='Asystent PLANU - test polaczen ('+new Date().toLocaleString()+'):\\n'+w.join('\\n');try{navigator.clipboard.writeText(x).catch(function(){})}catch(e){}alert(x+'\\n\\n(skopiowano do schowka - wklej mi to)')}f(0)}())";
   var $ = function (id) { return document.getElementById(id); };
   var KL = 'odn_instalacja_konf';
   try { var z = JSON.parse(localStorage.getItem(KL) || '{}'); ['rdlp', 'nadl', 'les', 'rola'].forEach(function (k) { if (z[k]) $(k).value = z[k]; }); } catch (e) {}
@@ -177,8 +177,8 @@
   rysujPk();
   $('kontakt').addEventListener('submit', function (e) {
     e.preventDefault(); var mail = $('k-mail').value.trim(), msg = $('k-msg').value.trim(), c = cfg();
-    var tekst = 'Zgłoszenie specjalisty – Asystent ODN\nE-mail: ' + mail + '\nJednostka: ' + (c.les || c.nadl || '–') + '\n\n' + msg;
-    var mailto = function () { location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Asystent ODN – konfiguracja nadleśnictwa') + '&body=' + encodeURIComponent(tekst); $('stan').textContent = '✉ Otwieram program pocztowy…'; };
+    var tekst = 'Zgłoszenie specjalisty – Asystent PLANU\nE-mail: ' + mail + '\nJednostka: ' + (c.les || c.nadl || '–') + '\n\n' + msg;
+    var mailto = function () { location.href = 'mailto:' + MAILTO + '?subject=' + encodeURIComponent('Asystent PLANU – konfiguracja nadleśnictwa') + '&body=' + encodeURIComponent(tekst); $('stan').textContent = '✉ Otwieram program pocztowy…'; };
     if (/^https:\/\//.test(WEBHOOK_URL)) {
       $('stan').textContent = '⏳ Wysyłam…';
       fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: mail, wiadomosc: msg, jednostka: c.les || c.nadl || '', zrodlo: 'strona instalacyjna Asystenta ODN' }) })
